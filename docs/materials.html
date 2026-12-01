@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RS^N³ · Materiales — Slater–Koster, TBTE y Hubbard SCC</title>
+<meta name="description" content="Simulador cliente ligero conectado al motor privado NRS³ en eV y Å: bandas electrónicas (Si, Grafeno) y curvas de enlace + Hubbard SCC (C, Si, O).">
+<meta name="theme-color" content="#06080b">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="media/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="shared/js/theme.js?v=20261125" data-toggle></script>
+<script src="shared/js/api-config.js?v=20261201"></script>
+<link rel="stylesheet" href="shared/css/tokens.css?v=20261125">
+<link rel="stylesheet" href="shared/css/tabla.css?v=20261125">
+<style>
+  .mat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  @media (max-width: 960px) { .mat-grid { grid-template-columns: 1fr; } }
+  .mat-card {
+    background: var(--bg-panel, rgba(13, 21, 32, 0.72));
+    border: 1px solid var(--border, rgba(255,255,255,0.1));
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .mat-card h2 { font-family: "Instrument Serif", Georgia, serif; font-size: 1.55rem; margin: 0 0 6px; font-weight: 400; }
+  .mat-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+  .mat-row select, .mat-row input, .mat-row button {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.82rem;
+    padding: 7px 11px;
+    border-radius: 7px;
+    border: 1px solid var(--border, rgba(255,255,255,0.14));
+    background: var(--bg, #06080b);
+    color: var(--ink, #e6edf3);
+  }
+  .mat-row button { cursor: pointer; border-color: #5b9be6; }
+  .mat-row button.active { background: #5b9be6; color: #06080b; font-weight: 600; }
+  .mat-canvas { width: 100%; height: 320px; display: block; border-radius: 8px; background: rgba(6, 8, 11, 0.55); border: 1px solid rgba(255,255,255,0.07); }
+  [data-theme="light"] .mat-canvas { background: #f8f7f3; border-color: rgba(0,0,0,0.1); }
+  .mat-stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 10px; margin-top: 12px; font-family: "JetBrains Mono", monospace; font-size: 0.8rem;
+  }
+  .mat-stat { padding: 8px 10px; border-radius: 8px; background: rgba(91,155,230,0.08); border: 1px solid rgba(91,155,230,0.18); }
+  .mat-stat b { display: block; font-size: 0.98rem; margin-top: 2px; color: #ffc400; }
+  [data-theme="light"] .mat-stat b { color: #9a6700; }
+  .api-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; font-family: "JetBrains Mono", monospace; font-size: 0.78rem; }
+  .api-bar input { flex: 1; min-width: 260px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.14); background: var(--bg, #06080b); color: var(--ink, #e6edf3); }
+  .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: #888; }
+  .status-dot.ok { background: #3fb950; }
+  .status-dot.err { background: #f85149; }
+</style>
+</head>
+<body class="landing">
+<nav class="topbar" aria-label="Sitio">
+  <a class="brand" href="./">RS<sup>N</sup>³ · Tight-binding<span> · Materiales</span></a>
+  <a class="pill" href="./">Tabla</a>
+  <a class="pill" href="didactic/">Didáctica</a>
+  <a class="pill" href="formal/">Formal</a>
+  <a class="pill" href="lab/">Laboratorio</a>
+  <a class="pill" href="materials.html" aria-current="page">Materiales</a>
+  <button class="pill" id="theme" type="button">☀ Claro</button>
+</nav>
+
+<main class="tabla-stage">
+  <section class="mat-card">
+    <p class="kicker">Cliente ligero · Motor privado en servidor remoto (eV y Å)</p>
+    <h1 style="font-family:'Instrument Serif',Georgia,serif;font-size:2.2rem;margin:4px 0 8px;font-weight:400;">
+      Bandas Slater–Koster, TBTE y Hubbard SCC (C, Si, O)
+    </h1>
+    <p class="nota" style="margin:0;">
+      Esta página solo envía parámetros y dibuja los resultados en <code>&lt;canvas&gt;</code>; las integrales
+      Slater–Koster, la diagonalización y el cálculo autoconsistente corren exclusivamente en el backend privado.
+    </p>
+    <div class="api-bar">
+      <span><span class="status-dot" id="api-dot"></span><span id="api-status">Conectando…</span></span>
+      <input id="api-url" type="url" value="" aria-label="URL del backend HTTPS">
+      <button id="btn-ping" type="button" style="cursor:pointer;padding:6px 10px;border-radius:6px;border:1px solid #5b9be6;background:transparent;color:inherit;">Reconectar</button>
+    </div>
+  </section>
+
+  <div class="mat-grid">
+    <section class="mat-card">
+      <h2>1 · Bandas electrónicas E(k)</h2>
+      <div class="mat-row">
+        <button id="btn-si" class="active" type="button">Silicio (diamante sp³s*)</button>
+        <button id="btn-c" type="button">Grafeno (C sp²)</button>
+        <label style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;">
+          k-pts/seg: <input id="nk-in" type="number" min="10" max="100" value="30" style="width:62px;">
+        </label>
+      </div>
+      <canvas class="mat-canvas" id="cv-bands" width="600" height="320"></canvas>
+      <div class="mat-stats" id="stats-bands"></div>
+    </section>
+
+    <section class="mat-card">
+      <h2>2 · Enlace interatómico + Hubbard SCC</h2>
+      <div class="mat-row">
+        <select id="elem1" aria-label="Elemento 1">
+          <option value="Si" selected>Si</option>
+          <option value="C">C</option>
+          <option value="O">O</option>
+        </select>
+        <span>—</span>
+        <select id="elem2" aria-label="Elemento 2">
+          <option value="O" selected>O</option>
+          <option value="C">C</option>
+          <option value="Si">Si</option>
+        </select>
+        <button id="btn-pair" class="active" type="button">Calcular curva</button>
+      </div>
+      <canvas class="mat-canvas" id="cv-pair" width="600" height="320"></canvas>
+      <div class="mat-stats" id="stats-pair"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  let activeMat = "Si";
+  $("api-url").value = window.NRS3_API || "";
+
+  const apiBase = () => $("api-url").value.trim().replace(/\/+$/, "");
+
+  async function checkHealth() {
+    const dot = $("api-dot"), st = $("api-status");
+    dot.className = "status-dot";
+    st.textContent = "Conectando…";
+    try {
+      const r = await fetch(apiBase() + "/health");
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = await r.json();
+      dot.className = "status-dot ok";
+      st.textContent = "En línea · " + (d.elements || []).join(", ");
+      return true;
+    } catch (e) {
+      dot.className = "status-dot err";
+      st.textContent = "Sin conexión (" + e.message + ")";
+      return false;
+    }
+  }
+
+  function drawBands(data) {
+    const cv = $("cv-bands"), ctx = cv.getContext("2d");
+    const W = cv.width, H = cv.height, pad = { l: 48, r: 16, t: 18, b: 30 };
+    ctx.clearRect(0, 0, W, H);
+    const bands = data.bands_ev || [];
+    if (!bands.length) return;
+    let ymin = 1e9, ymax = -1e9;
+    for (const row of bands) for (const v of row) { if (v < ymin) ymin = v; if (v > ymax) ymax = v; }
+    const yPad = (ymax - ymin) * 0.06 || 1;
+    ymin -= yPad; ymax += yPad;
+    const xMap = (i) => pad.l + (i / Math.max(1, bands.length - 1)) * (W - pad.l - pad.r);
+    const yMap = (y) => pad.t + (1 - (y - ymin) / (ymax - ymin)) * (H - pad.t - pad.b);
+
+    ctx.strokeStyle = "rgba(128,128,128,0.22)";
+    ctx.lineWidth = 1;
+    for (const tk of (data.ticks || [])) {
+      const x = xMap(tk.index);
+      ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, H - pad.b); ctx.stroke();
+      ctx.fillStyle = "#9aa4b2"; ctx.font = "11px JetBrains Mono, monospace";
+      ctx.textAlign = "center"; ctx.fillText(tk.label, x, H - 10);
+    }
+    const y0 = yMap(0);
+    if (y0 >= pad.t && y0 <= H - pad.b) {
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(255,196,0,0.5)";
+      ctx.beginPath(); ctx.moveTo(pad.l, y0); ctx.lineTo(W - pad.r, y0); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    const nb = bands[0].length;
+    for (let b = 0; b < nb; b++) {
+      ctx.strokeStyle = b < nb / 2 ? "#5b9be6" : "#f08a5d";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let i = 0; i < bands.length; i++) {
+        const x = xMap(i), y = yMap(bands[i][b]);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#9aa4b2"; ctx.font = "11px JetBrains Mono, monospace"; ctx.textAlign = "right";
+    ctx.fillText(ymax.toFixed(1) + " eV", pad.l - 6, pad.t + 10);
+    ctx.fillText(ymin.toFixed(1) + " eV", pad.l - 6, H - pad.b);
+
+    const st = $("stats-bands");
+    if (data.band_gap_ev !== undefined) {
+      st.innerHTML =
+        `<div class="mat-stat">Material<b>${data.material}</b></div>` +
+        `<div class="mat-stat">Red a₀<b>${data.lattice_a_angstrom} Å</b></div>` +
+        `<div class="mat-stat">Gap indirecto<b>${data.band_gap_ev} eV</b></div>` +
+        `<div class="mat-stat">VBM / CBM<b>${data.vbm_ev} / ${data.cbm_ev} eV</b></div>`;
+    } else {
+      st.innerHTML =
+        `<div class="mat-stat">Material<b>${data.material}</b></div>` +
+        `<div class="mat-stat">Enlace C–C<b>${data.bond_cc_angstrom} Å</b></div>` +
+        `<div class="mat-stat">Gap en K<b>${data.dirac_gap_ev} eV</b></div>` +
+        `<div class="mat-stat">t_π<b>${data.t_pi_ev} eV</b></div>`;
+    }
+  }
+
+  function drawPair(data) {
+    const cv = $("cv-pair"), ctx = cv.getContext("2d");
+    const W = cv.width, H = cv.height, pad = { l: 52, r: 16, t: 18, b: 30 };
+    ctx.clearRect(0, 0, W, H);
+    const curve = data.curve || [];
+    if (!curve.length) return;
+    const rMin = curve[0].r_angstrom, rMax = curve[curve.length - 1].r_angstrom;
+    const vals = curve.map((p) => p.e_tot_ev);
+    const eMin = Math.min(...vals), eMax = Math.min(Math.max(...vals), Math.abs(eMin) * 2.5 + 2);
+    const xMap = (r) => pad.l + ((r - rMin) / (rMax - rMin)) * (W - pad.l - pad.r);
+    const yMap = (e) => pad.t + (1 - (Math.min(e, eMax) - eMin) / Math.max(1e-6, eMax - eMin)) * (H - pad.t - pad.b);
+
+    const y0 = yMap(0);
+    if (y0 >= pad.t && y0 <= H - pad.b) {
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(128,128,128,0.4)";
+      ctx.beginPath(); ctx.moveTo(pad.l, y0); ctx.lineTo(W - pad.r, y0); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.strokeStyle = "#5b9be6"; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    curve.forEach((p, idx) => {
+      const x = xMap(p.r_angstrom), y = yMap(p.e_tot_ev);
+      if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    const xr0 = xMap(data.r0_angstrom), ye0 = yMap(data.e_min_ev);
+    ctx.fillStyle = "#ffc400";
+    ctx.beginPath(); ctx.arc(xr0, ye0, 4.5, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = "#9aa4b2"; ctx.font = "11px JetBrains Mono, monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(rMin.toFixed(1) + " Å", pad.l, H - 10);
+    ctx.fillText("R₀=" + data.r0_angstrom + " Å", xr0, H - 10);
+    ctx.fillText(rMax.toFixed(1) + " Å", W - pad.r - 14, H - 10);
+    ctx.textAlign = "right";
+    ctx.fillText(eMax.toFixed(1) + " eV", pad.l - 6, pad.t + 10);
+    ctx.fillText(eMin.toFixed(1) + " eV", pad.l - 6, H - pad.b);
+
+    $("stats-pair").innerHTML =
+      `<div class="mat-stat">Par<b>${data.pair}</b></div>` +
+      `<div class="mat-stat">R₀ equilibrio<b>${data.r0_angstrom} Å</b></div>` +
+      `<div class="mat-stat">E_mín<b>${data.e_min_ev} eV</b></div>` +
+      `<div class="mat-stat">Carga SCC q*<b>${data.scc_charge_transfer_e} e</b></div>`;
+  }
+
+  async function loadBands() {
+    const n = Math.max(10, Math.min(100, parseInt($("nk-in").value || "30", 10)));
+    const r = await fetch(apiBase() + "/api/bands", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ material: activeMat, n_per_seg: n })
+    });
+    if (r.ok) drawBands(await r.json());
+  }
+
+  async function loadPair() {
+    const r = await fetch(apiBase() + "/api/pair", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ elem1: $("elem1").value, elem2: $("elem2").value, steps: 90 })
+    });
+    if (r.ok) drawPair(await r.json());
+  }
+
+  $("btn-si").onclick = () => { activeMat = "Si"; $("btn-si").classList.add("active"); $("btn-c").classList.remove("active"); loadBands(); };
+  $("btn-c").onclick = () => { activeMat = "C"; $("btn-c").classList.add("active"); $("btn-si").classList.remove("active"); loadBands(); };
+  $("nk-in").onchange = loadBands;
+  $("btn-pair").onclick = loadPair;
+  $("elem1").onchange = loadPair;
+  $("elem2").onchange = loadPair;
+  $("btn-ping").onclick = async () => { if (await checkHealth()) { loadBands(); loadPair(); } };
+
+  checkHealth().then((ok) => { if (ok) { loadBands(); loadPair(); } });
+})();
+</script>
+</body>
+</html>
