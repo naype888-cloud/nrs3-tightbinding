@@ -3,8 +3,8 @@
 <div align="center">
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oscuro/titre_tightbinding.png"><img src="assets/claro/titre_tightbinding.png" alt="RS^N³ · La chaîne de liaisons fortes et le cube ouvert" width="860"></picture>
-**"RS<sup>N</sup>³ · La chaîne de liaisons fortes et le cube ouvert"**
-### De la chaîne périodique de Physlib au cube ouvert : bords ouverts, saturation de Robertson–Schrödinger en N = 2, 3 et borne de Szegő — et la table périodique dessinée sur ℤ³
+**"RS<sup>N</sup>³ · La chaîne de liaisons fortes et le cube fermé N-dimensionnel (équivalent topologique de la boule ou sphère fermée N-dimensionnelle)"**
+### De la chaîne périodique de Physlib au cube fermé N-dimensionnel (équivalent topologique de la boule ou sphère fermée N-dimensionnelle) : bords ouverts, saturation de Robertson–Schrödinger en N = 2, 3 et borne de Szegő — et la table périodique dessinée sur ℤ³
 
 **Eduardo Nava Hernández**  
 *Vérification formelle en Lean 4 · `0 sorry` · Physlib (PhyslibAlpha)*
@@ -33,7 +33,7 @@
 
 ---
 
-> ### 🏛️ Le module maître : de la chaîne de Physlib au cube ouvert
+> ### 🏛️ Le module maître : de la chaîne de Physlib au cube fermé N-dimensionnel (équivalent topologique de la boule ou sphère fermée N-dimensionnelle)
 >
 > La chaîne de liaisons fortes de Physlib (`TightBindingChain`, fichier `Basic.lean`) est un anneau de N sites. En retirant le seul lien de la couture, entre le site 0 et le site N − 1, on obtient la chaîne ouverte : c’est elle qui porte l’opérateur position et la relation énergie–position.
 >
@@ -47,7 +47,7 @@
 >
 > **3 · Saturation.** Dans l’état de courant maximal, la relation de Robertson–Schrödinger entre H et X est une égalité si et seulement si N = 2 ou N = 3 ; elle est stricte dès N ≥ 4.
 >
-> **4 · La constante C_N et le cube.** C_N est strictement croissante dès N ≥ 4 et reste sous √(π²/3 − 2) ; sur le cube ouvert, det Σ = (C_Nx · C_Ny · C_Nz)² · |det Ω|, strict dès 4 × 4 × 4.
+> **4 · La constante C_N et le cube.** C_N est strictement croissante dès N ≥ 4 et reste sous √(π²/3 − 2) ; sur le cube fermé N-dimensionnel (équivalent topologique de la boule ou sphère fermée N-dimensionnelle), det Σ = (C_Nx · C_Ny · C_Nz)² · |det Ω|, strict dès 4 × 4 × 4.
 
 ---
 
@@ -59,7 +59,7 @@
 * **La relation énergie–position.** [`Open/Uncertainty.lean`](https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/CondensedMatter/TightBindingChain/Open/Uncertainty.lean) : `inner_bracket_openHamiltonian_position_eq` (⁅H, X⁆ ne relie que des sites voisins) et `robertson_schrodinger_openHamiltonian_position` (Cov² + ⟨⁅H, X⁆⟩² ≤ Var H · Var X dans tout état).
 * **La saturation.** [`MaxCurrentState/Saturation.lean`](https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/Saturation.lean) : `centeredGramDefect_maxCurrentState_eq_zero_iff` (égalité ⟺ N = 2 ∨ N = 3) et `robertson_schrodinger_maxCurrentState_lt` (stricte dès N ≥ 4).
 * **La constante C_N.** `uncertaintyRatio` ; `uncertaintyRatio_eq_one_iff`, `uncertaintyRatio_sq_eq` (forme fermée), `uncertaintyRatio_lt_uncertaintyRatio` (croissance stricte), `uncertaintyRatio_lt_sqrt_pi_sq_div_three_sub_two` et `tendsto_uncertaintyRatio` (borne et limite de Szegő), `mandelstamTammRatio_maxCurrentState` (rapport de Mandelstam–Tamm = 1/C_N²).
-* **Le cube ouvert.** [`Cube/Basic.lean`](https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/CondensedMatter/TightBindingChain/Cube/Basic.lean) : `bracket_alongX_alongY`, `centeredGramDefect_alongX_eq_zero_iff`, `bracketMatrix_cubePairs`, `robertson_det_cube`, `det_covarianceMatrix_maxCurrentCubeState` et `robertson_det_maxCurrentCubeState_strict`.
+* **Le cube fermé N-dimensionnel (équivalent topologique de la boule ou sphère fermée N-dimensionnelle).** [`Cube/Basic.lean`](https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/CondensedMatter/TightBindingChain/Cube/Basic.lean) : `bracket_alongX_alongY`, `centeredGramDefect_alongX_eq_zero_iff`, `bracketMatrix_cubePairs`, `robertson_det_cube`, `det_covarianceMatrix_maxCurrentCubeState` et `robertson_det_maxCurrentCubeState_strict`.
 
 ---
 
@@ -128,7 +128,7 @@
 
 ---
 
-### Étape 6 : Le cube ouvert RS<sup>N</sup>³
+### Étape 6 : Le cube fermé N-dimensionnel (équivalent topologique de la boule ou sphère fermée N-dimensionnelle) RS<sup>N</sup>³
 
 > **Proposition 6.1 (Robertson sur les six observables du cube).** Trois chaînes ouvertes Tx, Ty, Tz forment le cube. Les observables d’axes différents commutent, donc la matrice des crochets Ω est diagonale par blocs et (bₓ b_y b_z)² ≤ det Σ dans tout état. Dans l’état de courant maximal du cube, det Σ = (C_Nx · C_Ny · C_Nz)² · |det Ω| ; si Nx, Ny, Nz ≥ 4, alors |det Ω| < det Σ.
 
@@ -160,7 +160,7 @@
 | **#1734** | `TightBindingChain/LongChainLimit` | C_N → √(π²/3 − 2) | 5 |
 | **#1735** | `TightBindingChain/LongChainMonotonicity` | C_N strictement croissante dès N = 4, C_N < √(π²/3 − 2) | 5 |
 | **#1739** | `TightBindingChain/MandelstamTammMaxCurrent` | Rapport de Mandelstam–Tamm = 1/C_N² | 5 |
-| **#1725** | `TightBindingChain/Cube` | Le cube ouvert, axes qui commutent, C_N par axe | 6 |
+| **#1725** | `TightBindingChain/Cube` | Le cube fermé N-dimensionnel (équivalent topologique de la boule ou sphère fermée N-dimensionnelle), axes qui commutent, C_N par axe | 6 |
 | **#1742** | `TightBindingChain/Cube` (E–F) | Ω diagonale par blocs, det Σ = (C_Nx C_Ny C_Nz)² \|det Ω\| | 6 |
 | **#1986** | `TightBindingChain/Cube/AxisCommutation` | Deux observables du cube commutent ⟺ axes différents | 6 |
 
@@ -236,7 +236,7 @@ Un seul générateur produit les 118 modèles. Chaque fichier est **audité en l
 
 ### Ce qui est convention et ce qui ne l’est pas
 
-Les créneaux 3s–7p, l’orientation des orbitales d et f, la position des nucléons et la masse des éléments Z ≥ 103 sont des **conventions de dessin**, pas des résultats formels. Le cadre mathématique — la chaîne, les bords ouverts, la saturation en N = 2, 3 et le cube ouvert — est celui des six étapes ci-dessus, certifié en Lean 4 dans Physlib.
+Les créneaux 3s–7p, l’orientation des orbitales d et f, la position des nucléons et la masse des éléments Z ≥ 103 sont des **conventions de dessin**, pas des résultats formels. Le cadre mathématique — la chaîne, les bords ouverts, la saturation en N = 2, 3 et le cube fermé N-dimensionnel (équivalent topologique de la boule ou sphère fermée N-dimensionnelle) — est celui des six étapes ci-dessus, certifié en Lean 4 dans Physlib.
 
 ---
 
@@ -249,11 +249,11 @@ Les créneaux 3s–7p, l’orientation des orbitales d et f, la position des nuc
 | Dépôt | Objet |
 |:---|:---|
 | [`00 · bacqm-substrate`](https://github.com/naype888-cloud/bacqm-systems) | Substrat matériel & moteur du noyau Linux : modules de mémoire dynamiques en temps réel |
-| [`01 · nava-robertson-schrodinger`](https://github.com/naype888-cloud/nava-robertson-schrodinger) | Le canon : l'incertitude élémentaire dimensionnelle sur le cube ouvert, ℂᵈ ⊗ ℂᵈ ⊗ ℂᵈ |
+| [`01 · nava-robertson-schrodinger`](https://github.com/naype888-cloud/nava-robertson-schrodinger) | Le canon : l'incertitude élémentaire dimensionnelle sur le cube fermé N-dimensionnel (équivalent topologique de la boule ou sphère fermée N-dimensionnelle), ℂᵈ ⊗ ℂᵈ ⊗ ℂᵈ |
 | [`02 · Proper-Time-General-Relativity`](https://github.com/naype888-cloud/Proper-Time-General-Relativity) | Le temps compte les pas : τ = 1/(φ\|t\|) à quatre sites ; masse effective, équivalence, gravitation |
 | [`03 · nrs3-mandelstam-tamm-cramer-rao`](https://github.com/naype888-cloud/nrs3-mandelstam-tamm-cramer-rao) | Mandelstam–Tamm et Cramér–Rao : aucun état n'est orthogonal à lui-même avant πħ/(2ΔE) |
 | [`04 · YM-By-Perelmans-surgery-method`](https://github.com/naype888-cloud/YM-By-Perelmans-surgery-method) | Yang–Mills sur réseau : loi d'aire uniforme, matrice de transfert, défaut de fibre (`0 sorry`) |
-| [**05 · nrs3-tightbinding**](https://github.com/naype888-cloud/nrs3-tightbinding) | La chaîne de Physlib, le cube ouvert et la table périodique (H–Og), un cube 3D par élément *(ce dépôt)* |
+| [**05 · nrs3-tightbinding**](https://github.com/naype888-cloud/nrs3-tightbinding) | La chaîne de Physlib, le cube fermé N-dimensionnel (équivalent topologique de la boule ou sphère fermée N-dimensionnelle) et la table périodique (H–Og), un cube 3D par élément *(ce dépôt)* |
 | [`06 · nrs3-cristales`](https://github.com/naype888-cloud/nrs3-cristales) | Cristaux : la symétrie donne la forme de Σ et Ω, le spectre donne la taille |
 | [`07 · nrs3-completude`](https://github.com/naype888-cloud/nrs3-completude) | Complétude constructive et limites spectrales par Robertson–Fiedler–Niven–Szegő |
 | [`08 · nrs3-golab`](https://github.com/naype888-cloud/nrs3-golab) | Gołąb, les deux extrêmes : π = 3 (hexagone), 4 (carré) ; produit scalaire → π exact ; stabilité en d = 3 |
