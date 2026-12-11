@@ -142,12 +142,12 @@
 
 ### Étape 7 : La masse de Yukawa alternée
 
-> **Proposition 7.1 (Écart spectral de masse).** La chaîne périodique reçoit un scalaire de valeur moyenne v par une masse alternée de Kogut–Susskind. H égale le hamiltonien plus (y v) fois l’opérateur de sous-réseau S, somme sur n de (−1)^n |n⟩⟨n|. Si N est pair, toute valeur propre E vérifie |y v| ≤ ‖E − E₀‖ : l’intervalle ouvert centré en E₀, de largeur 2 |y v|, ne contient pas de spectre. Si 4 divise N, il existe une valeur propre à distance exactement |y v|. Si v = 0, H est exactement le hamiltonien de la chaîne.
+> **Proposition 7.1 (Écart spectral de masse).** En notation de Dirac, la masse alternée est le terme (y v) ∑ₙ (−1)ⁿ |n⟩⟨n| ajouté au hamiltonien de la chaîne. Le rapport |⟨n|H − E₀|n⟩ / t| égale |y v / t| : un nombre sans dimension. Si 4 divise N, l’état |ψ⟩ = ∑ₙ (iⁿ + (−i)ⁿ) |n⟩ est propre, d’énergie E₀ + y v. Le même signe alterné porte la masse de la fibre : |φ| = (1 + √5) / 2, |φ| − |φ|⁻¹ = 2 |m| = 1 avec |m| = 1/2, et √(1 + |m|²) − |m| = |φ|⁻¹. Tout état propre unitaire vérifie |⟨ψ|K|ψ⟩| ≤ |φ|⁻¹. Le plafond de la chaîne s’écrit √(π²/3 − 2) = √(2 (π²/6 − 1)).
 
-<div align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oscuro/plaque_tb_yukawa.png"><img src="assets/claro/plaque_tb_yukawa.png" alt="Masse de Yukawa alternée : H égale le hamiltonien plus (y v) S, écart |y v| si N est pair, égalité si 4 divise N, et v = 0 rend le hamiltonien de la chaîne" width="860"></picture></div>
+<div align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oscuro/plaque_tb_yukawa.png"><img src="assets/claro/plaque_tb_yukawa.png" alt="Hamiltonien de Dirac avec masse alternée (y v), rapport absolu |y v / t|, état propre en i^n, nombre d’or |φ| = (1 + √5) / 2, |m| = 1/2 et plafond √(π²/3 − 2)" width="860"></picture></div>
 
-*Module formel :* [`YukawaStaggeredChain.lean`](YukawaStaggeredChain.lean) (`yukawaHamiltonian`, `yukawaMass`, `yukawaHamiltonian_hermitian`, `yukawaHamiltonian_vev_zero`, `yukawaMass_le_norm_eigenvalue_sub`, `exists_eigenvalue_norm_sub_eq_yukawaMass`). Démonstration : avec N pair, S et le saut anticommutent, donc ‖(H − E₀) ψ‖² = (y v)² ‖ψ‖² + ‖K ψ‖² ; avec 4 ∣ N, le mode k a = ±π/2 porté par les sites pairs est annulé par le saut et propre pour S.  
-*Statut :* fichier de ce dépôt, `0 sorry`, pas encore fusionné dans Physlib `master`. Il importe seulement `Physlib.CondensedMatter.TightBindingChain.Basic`.
+*Modules formels :* [`YukawaStaggeredChain.lean`](YukawaStaggeredChain.lean) (`yukawaHamiltonian`, `exists_eigenvalue_norm_sub_eq_yukawaMass`) ; `MinUncertaintyFiber` (`rho_four_eq`, `rho_four_sub_inv`, `abs_fiberMass`, `speedLimit_fiber_eq_inv_rho`) et `LatticeFiberDirac` (`abs_velocity_le_inv_goldenRatio`). Le plafond √(π²/3 − 2) est `uncertaintyRatio_lt_sqrt_pi_sq_div_three_sub_two`, et π²/6 est la forme déjà utilisée dans sa démonstration.  
+*Statut :* `YukawaStaggeredChain.lean` vit dans ce dépôt, `0 sorry`, pas encore dans Physlib `master`. |φ| et |m| = 1/2 sont prouvés dans le tritoro, pas dans ce fichier.
 
 ---
 
