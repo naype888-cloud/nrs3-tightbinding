@@ -142,12 +142,16 @@
 
 ### Étape 7 : La masse de Yukawa alternée
 
-> **Proposition 7.1 (Écart spectral de masse).** En notation de Dirac, la masse alternée est le terme (y v) ∑ₙ (−1)ⁿ |n⟩⟨n| ajouté au hamiltonien de la chaîne. Le rapport |⟨n|H − E₀|n⟩ / t| égale |y v / t| : un nombre sans dimension. Si 4 divise N, l’état |ψ⟩ = ∑ₙ (iⁿ + (−i)ⁿ) |n⟩ est propre, d’énergie E₀ + y v. Le même signe alterné porte la masse de la fibre : |φ| = (1 + √5) / 2, |φ| − |φ|⁻¹ = 2 |m| = 1 avec |m| = 1/2, et √(1 + |m|²) − |m| = |φ|⁻¹. Tout état propre unitaire vérifie |⟨ψ|K|ψ⟩| ≤ |φ|⁻¹. Le plafond de la chaîne s’écrit √(π²/3 − 2) = √(2 (π²/6 − 1)).
+> **Proposition 7.1 (Écart spectral).** S est une isométrie, ‖Sψ‖ = ‖ψ‖. Si N est pair, la partie réelle de ⟨Sψ, Kψ⟩ est nulle, donc ‖(Hₘ − E₀)ψ‖² = m² ‖ψ‖² + ‖Kψ‖². Il suit |m| ‖ψ‖ ≤ ‖(Hₘ − E₀)ψ‖, et toute valeur propre E vérifie |m| ≤ ‖E − E₀‖.
 
-<div align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oscuro/plaque_tb_yukawa.png"><img src="assets/claro/plaque_tb_yukawa.png" alt="Hamiltonien de Dirac avec masse alternée (y v), rapport absolu |y v / t|, état propre en i^n, nombre d’or |φ| = (1 + √5) / 2, |m| = 1/2 et plafond √(π²/3 − 2)" width="860"></picture></div>
+<div align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oscuro/plaque_tb_yukawa.png"><img src="assets/claro/plaque_tb_yukawa.png" alt="Gap spectral : norme de S égale à la norme de ψ, partie réelle du crochet nulle, carré du gap égal à m au carré plus la norme de K, et |m| inférieur ou égal à la norme de E moins E0" width="860"></picture></div>
 
-*Modules formels :* [`YukawaStaggeredChain.lean`](YukawaStaggeredChain.lean) (`yukawaHamiltonian`, `exists_eigenvalue_norm_sub_eq_yukawaMass`) ; `MinUncertaintyFiber` (`rho_four_eq`, `rho_four_sub_inv`, `abs_fiberMass`, `speedLimit_fiber_eq_inv_rho`) et `LatticeFiberDirac` (`abs_velocity_le_inv_goldenRatio`). Le plafond √(π²/3 − 2) est `uncertaintyRatio_lt_sqrt_pi_sq_div_three_sub_two`, et π²/6 est la forme déjà utilisée dans sa démonstration.  
-*Statut :* `YukawaStaggeredChain.lean` vit dans ce dépôt, `0 sorry`, pas encore dans Physlib `master`. |φ| et |m| = 1/2 sont prouvés dans le tritoro, pas dans ce fichier.
+> **Proposition 7.2 (Bord de bande).** L’onde φ_ζ = ∑ₙ ζⁿ |n⟩, avec ζ = ±i, est le mode k a = ±π/2. Si ζ² = −1 et si 4 divise N, le saut K l’annule. S échange φ_ζ et φ_{−ζ}. L’état du bord est ψ = φᵢ + φ_{−i}.
+
+<div align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oscuro/plaque_tb_yukawa_bord.png"><img src="assets/claro/plaque_tb_yukawa_bord.png" alt="Onde plane φ_ζ somme de ζ à la n ket n, ζ égal à plus ou moins i, ka égal à plus ou moins π sur 2, le saut K annule ce mode, S échange ζ et moins ζ, et ψ égale φ_i plus φ moins i" width="860"></picture></div>
+
+*Module formel :* [`YukawaStaggeredChain.lean`](YukawaStaggeredChain.lean) (`norm_sublatticeOp`, `re_inner_sublatticeOp_hoppingOp`, `mass_mul_norm_le`, `mass_le_norm_eigenvalue_sub`, `planeWave`, `hoppingOp_planeWave`, `sublatticeOp_planeWave`, `bandEdgeState`).  
+*Statut :* fichier de ce dépôt, `0 sorry`, pas encore dans Physlib `master`.
 
 ---
 
