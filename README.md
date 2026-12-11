@@ -60,6 +60,7 @@
 * **La saturation.** [`MaxCurrentState/Saturation.lean`](https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/Saturation.lean) : `centeredGramDefect_maxCurrentState_eq_zero_iff` (égalité ⟺ N = 2 ∨ N = 3) et `robertson_schrodinger_maxCurrentState_lt` (stricte dès N ≥ 4).
 * **La constante C_N.** `uncertaintyRatio` ; `uncertaintyRatio_eq_one_iff`, `uncertaintyRatio_sq_eq` (forme fermée), `uncertaintyRatio_lt_uncertaintyRatio` (croissance stricte), `uncertaintyRatio_lt_sqrt_pi_sq_div_three_sub_two` et `tendsto_uncertaintyRatio` (borne et limite de Szegő), `mandelstamTammRatio_maxCurrentState` (rapport de Mandelstam–Tamm = 1/C_N²).
 * **Le cube fermé N-dimensionnel (équivalent topologique de la boule ou sphère fermée N-dimensionnelle).** [`Cube/Basic.lean`](https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/CondensedMatter/TightBindingChain/Cube/Basic.lean) : `bracket_alongX_alongY`, `centeredGramDefect_alongX_eq_zero_iff`, `bracketMatrix_cubePairs`, `robertson_det_cube`, `det_covarianceMatrix_maxCurrentCubeState` et `robertson_det_maxCurrentCubeState_strict`.
+* **La masse de Yukawa.** [`YukawaStaggeredChain.lean`](YukawaStaggeredChain.lean) : `yukawaHamiltonian` = hamiltonien + (y v) S, `yukawaMass_le_norm_eigenvalue_sub` (N pair) et `exists_eigenvalue_norm_sub_eq_yukawaMass` (4 divise N). Pas encore dans Physlib `master`.
 
 ---
 
@@ -139,6 +140,17 @@
 
 ---
 
+### Étape 7 : La masse de Yukawa alternée
+
+> **Proposition 7.1 (Écart spectral de masse).** La chaîne périodique reçoit un scalaire de valeur moyenne v par une masse alternée de Kogut–Susskind. H égale le hamiltonien plus (y v) fois l’opérateur de sous-réseau S, somme sur n de (−1)^n |n⟩⟨n|. Si N est pair, toute valeur propre E vérifie |y v| ≤ ‖E − E₀‖ : l’intervalle ouvert centré en E₀, de largeur 2 |y v|, ne contient pas de spectre. Si 4 divise N, il existe une valeur propre à distance exactement |y v|. Si v = 0, H est exactement le hamiltonien de la chaîne.
+
+<div align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oscuro/plaque_tb_yukawa.png"><img src="assets/claro/plaque_tb_yukawa.png" alt="Masse de Yukawa alternée : H égale le hamiltonien plus (y v) S, écart |y v| si N est pair, égalité si 4 divise N, et v = 0 rend le hamiltonien de la chaîne" width="860"></picture></div>
+
+*Module formel :* [`YukawaStaggeredChain.lean`](YukawaStaggeredChain.lean) (`yukawaHamiltonian`, `yukawaMass`, `yukawaHamiltonian_hermitian`, `yukawaHamiltonian_vev_zero`, `yukawaMass_le_norm_eigenvalue_sub`, `exists_eigenvalue_norm_sub_eq_yukawaMass`). Démonstration : avec N pair, S et le saut anticommutent, donc ‖(H − E₀) ψ‖² = (y v)² ‖ψ‖² + ‖K ψ‖² ; avec 4 ∣ N, le mode k a = ±π/2 porté par les sites pairs est annulé par le saut et propre pour S.  
+*Statut :* fichier de ce dépôt, `0 sorry`, pas encore fusionné dans Physlib `master`. Il importe seulement `Physlib.CondensedMatter.TightBindingChain.Basic`.
+
+---
+
 ## 🔬 Tableau des contributions Physlib fusionnées
 
 <details>
@@ -172,10 +184,10 @@ Les fichiers ont depuis été regroupés en dossiers (`Open/`, `MaxCurrentState/
 
 ## 📚 Catalogue des modules Lean
 
-Les modules vivent dans Physlib (`master`) ; ce dépôt n'a pas de code Lean propre.
+Les six étapes vivent dans Physlib (`master`). Ce dépôt ajoute [`YukawaStaggeredChain.lean`](YukawaStaggeredChain.lean), qui n’est pas encore dans Physlib `master`.
 
 <details>
-<summary><b>📚 Catalogue des modules Lean (8 lignes) — <i>Cliquer pour déplier</i></b></summary>
+<summary><b>📚 Catalogue des modules Lean (9 lignes) — <i>Cliquer pour déplier</i></b></summary>
 <br>
 
 | Module | Théorème principal | Signification | `sorry` |
@@ -188,6 +200,7 @@ Les modules vivent dans Physlib (`master`) ; ce dépôt n'a pas de code Lean pro
 | `PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/LongChainMonotonicity.lean` | `uncertaintyRatio_lt_uncertaintyRatio` | C_N strictement croissante dès N = 4 | 0 |
 | `PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/LongChainLimit.lean` | `tendsto_uncertaintyRatio` | C_N → √(π²/3 − 2) | 0 |
 | `PhyslibAlpha/CondensedMatter/TightBindingChain/Cube/Basic.lean` | `robertson_det_maxCurrentCubeState_strict` | Robertson strict sur le cube dès 4 × 4 × 4 | 0 |
+| `YukawaStaggeredChain.lean` | `yukawaMass_le_norm_eigenvalue_sub` | Écart spectral de masse |y v| si N est pair ; exact si 4 ∣ N | 0 |
 
 </details>
 
@@ -195,6 +208,7 @@ Les modules vivent dans Physlib (`master`) ; ce dépôt n'a pas de code Lean pro
 
 * La chaîne est unidimensionnelle avec une orbitale par maille ; le cube est le produit de trois chaînes ouvertes.
 * La table périodique ci-dessous est une visualisation : les positions des orbitales sont une convention, pas un théorème.
+* La masse de Yukawa de l’étape 7 est prouvée dans ce dépôt. Elle n’est pas encore un théorème de Physlib `master`.
 
 ---
 
@@ -296,7 +310,7 @@ lake build PhyslibAlpha.CondensedMatter.TightBindingChain.Cube.Basic
 ```
 
 * **0 `sorry`** et aucun `axiom` propre dans `TightBindingChain/` (Physlib et PhyslibAlpha), compilés par l’intégration continue de Physlib.
-* `#print axioms` sur les huit théorèmes du catalogue : ils ne dépendent que de
+* `#print axioms` sur les théorèmes du catalogue qui vivent dans Physlib : ils ne dépendent que de
 
 ```text
 [propext, Classical.choice, Quot.sound]
