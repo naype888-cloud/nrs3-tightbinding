@@ -144,11 +144,11 @@
 
 > **Proposition 7.1 (Écart spectral).** S est une isométrie, ‖Sψ‖ = ‖ψ‖. Si N est pair, la partie réelle de ⟨Sψ, Kψ⟩ est nulle, donc ‖(Hₘ − E₀)ψ‖² = m² ‖ψ‖² + ‖Kψ‖². Il suit |m| ‖ψ‖ ≤ ‖(Hₘ − E₀)ψ‖, et toute valeur propre E vérifie |m| ≤ ‖E − E₀‖.
 
-<div align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oscuro/plaque_tb_yukawa.png"><img src="assets/claro/plaque_tb_yukawa.png" alt="Gap spectral : norme de S égale à la norme de ψ, partie réelle du crochet nulle, carré du gap égal à m au carré plus la norme de K, et |m| inférieur ou égal à la norme de E moins E0" width="860"></picture></div>
+<div align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oscuro/plaque_tb_yukawa.png"><img src="assets/claro/plaque_tb_yukawa.png" alt="Écart de Yukawa : H_m égale H plus m S avec m égale y v, S carré égale l'identité et l'anticommutateur de S et K est nul, identité de Pythagore du gap en or, et l'écart exact gap égale 2|m| égale 2|yv|" width="860"></picture></div>
 
 > **Proposition 7.2 (Bord de bande).** L’onde φ_ζ = ∑ₙ ζⁿ |n⟩, avec ζ = ±i, est le mode k a = ±π/2. Si ζ² = −1 et si 4 divise N, le saut K l’annule. S échange φ_ζ et φ_{−ζ}. L’état du bord est ψ = φᵢ + φ_{−i}.
 
-<div align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oscuro/plaque_tb_yukawa_bord.png"><img src="assets/claro/plaque_tb_yukawa_bord.png" alt="Onde plane φ_ζ somme de ζ à la n ket n, ζ égal à plus ou moins i, ka égal à plus ou moins π sur 2, le saut K annule ce mode, S échange ζ et moins ζ, et ψ égale φ_i plus φ moins i" width="860"></picture></div>
+<div align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oscuro/plaque_tb_yukawa_bord.png"><img src="assets/claro/plaque_tb_yukawa_bord.png" alt="Onde plane φ_ζ somme de ζ à la n ket n, ζ égal à plus ou moins i, k a égal à plus ou moins π sur 2, le saut K annule ce mode, S échange ζ et moins ζ, ψ égale φ_i plus φ moins i, H_m ψ égale E0 plus m fois ψ, et il existe E à distance exactement |m|" width="860"></picture></div>
 
 *Module formel :* [`YukawaStaggeredChain.lean`](YukawaStaggeredChain.lean) (`norm_sublatticeOp`, `re_inner_sublatticeOp_hoppingOp`, `mass_mul_norm_le`, `mass_le_norm_eigenvalue_sub`, `planeWave`, `hoppingOp_planeWave`, `sublatticeOp_planeWave`, `bandEdgeState`).  
 *Statut :* fichier de ce dépôt, `0 sorry`, pas encore dans Physlib `master`.
